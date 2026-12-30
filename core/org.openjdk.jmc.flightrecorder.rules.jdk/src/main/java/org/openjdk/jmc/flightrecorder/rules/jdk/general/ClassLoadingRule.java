@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, 2025, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2018, 2026, Oracle and/or its affiliates. All rights reserved.
  *
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
@@ -129,9 +129,9 @@ public class ClassLoadingRule implements IRule {
 
 		IItemCollection events = items.apply(JdkFilters.CLASS_LOAD);
 
-		IQuantity startTime = RulesToolkit.getEarliestStartTime(events);
-		IQuantity endTime = RulesToolkit.getLatestEndTime(events);
-		if (startTime != null && endTime != null) {
+		IQuantity startTime = RulesToolkit.getEarliestStartTime(items);
+		IQuantity endTime = RulesToolkit.getLatestEndTime(items);
+		if (startTime != null && endTime != null && events.hasItems()) {
 			IQuantity totalTime = endTime.subtract(startTime);
 			IAggregator<IQuantity, ?> max = Aggregators.max(JfrAttributes.DURATION);
 			IQuantity longestTime = events.getAggregate(max);
